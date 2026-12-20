@@ -1,0 +1,33 @@
+{
+  "verified_date": "2026-12-20",
+  "disclaimer": "참고용 추정 계산기입니다. 정확한 정산 요율·물류비 사이즈 판정·프로모션 단가는 스마트스토어센터 및 쿠팡 WING 공식 정산 내역에서 확인하세요.",
+  "naver_npay_tiers": [
+    { "id": "micro", "label": "영세 (연 3억 미만)", "rate_pct": 1.947 },
+    { "id": "small1", "label": "중소1 (3억~5억 미만)", "rate_pct": 2.563 },
+    { "id": "small2", "label": "중소2 (5억~10억 미만)", "rate_pct": 2.728 },
+    { "id": "small3", "label": "중소3 (10억~30억 미만)", "rate_pct": 3.003 },
+    { "id": "general", "label": "일반 / 신규 창업 (30억 초과·기본)", "rate_pct": 3.630 }
+  ],
+  "naver_sales_fee_modes": [
+    { "id": "platform", "label": "기본 판매수수료 (네이버 검색/플러스스토어)", "rate_pct": 3.0 },
+    { "id": "marketing", "label": "판매자 마케팅 (직접 링크/광고 유입)", "rate_pct": 1.0 }
+  ],
+  "coupang_categories": [
+    { "id": "living", "label": "생활용품 / 홈인테리어", "rate_pct": 7.8 },
+    { "id": "kitchen", "label": "주방용품 / 반려동물 / 완구 / 스포츠", "rate_pct": 10.8 },
+    { "id": "food", "label": "식품 / 출산·육아", "rate_pct": 10.6 },
+    { "id": "beauty", "label": "뷰티 (화장품)", "rate_pct": 9.6 },
+    { "id": "fashion", "label": "패션 의류 / 잡화", "rate_pct": 10.5 },
+    { "id": "digital", "label": "가전 / 디지털", "rate_pct": 7.8 },
+    { "id": "custom", "label": "직접 입력 (최저 4% ~ 10.9%)", "rate_pct": 10.8 }
+  ],
+  "rocket_sizes": [
+    { "id": "xs", "label": "극소형 (80cm 이하 소형 예시)", "inbound_outbound": 600, "shipping": 1350 },
+    { "id": "s", "label": "소형", "inbound_outbound": 650, "shipping": 1550 },
+    { "id": "m", "label": "중형", "inbound_outbound": 1000, "shipping": 2100 },
+    { "id": "l1", "label": "대형 1", "inbound_outbound": 1250, "shipping": 2200 },
+    { "id": "l2", "label": "대형 2", "inbound_outbound": 1500, "shipping": 4100 },
+    { "id": "xl", "label": "특대형", "inbound_outbound": 2000, "shipping": 5600 }
+  ],
+  "coupang_monthly_fee_vat_inc": 55000
+}
