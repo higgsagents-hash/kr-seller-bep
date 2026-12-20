@@ -405,6 +405,77 @@ label {
   flex-wrap: wrap;
 }
 
+.cta-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  border-color: #134e4a;
+  color: #f8fafc;
+}
+
+.cta-copy {
+  flex: 1 1 320px;
+}
+
+.cta-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.cta-card h2 {
+  color: #ffffff;
+  font-size: 1.06rem;
+}
+
+.cta-desc {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+}
+
+.cta-card .hint {
+  color: #94a3b8;
+}
+
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #f97316;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+}
+
+.btn-cta:hover {
+  filter: brightness(0.95);
+}
+
+.footer-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
 .info-list {
   margin: 10px 0 0;
   padding-left: 18px;
