@@ -11,6 +11,68 @@
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://studyroom.im/seller">
   <link rel="stylesheet" href="/seller/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "스마트스토어 · 쿠팡 로켓그로스 마진 & BEP 계산기",
+        "url": "https://studyroom.im/seller",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "description": "2025·2026 개편 수수료를 반영한 네이버 스마트스토어 vs 쿠팡 로켓그로스 순이익, 마진율, 손익분기 광고수익률(BEP ROAS) 비교 계산기"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "스마트스토어 판매수수료 3%와 1%의 차이는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2025년 6월 2일 개편 이후 네이버쇼핑 등 일반 유입은 판매수수료 3%, 판매자가 직접 홍보한 마케팅 유입(SNS·외부 링크 등)은 1%가 상품가에 적용됩니다. Npay 주문관리수수료는 매출 등급에 따라 상품가와 고객부담 배송비 합계에 별도로 부과됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "손익분기 광고수익률(BEP ROAS)은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BEP ROAS(%) = 판매가 ÷ 광고비 제외 개당 순이익(공헌이익) × 100입니다. 예를 들어 판매가 25,000원이고 광고비를 빼기 전 순이익이 5,000원이라면 BEP ROAS는 500%이며, 실제 광고 효율이 500%보다 높아야 흑자입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "쿠팡 로켓그로스 월 이용료 55,000원은 언제 부과되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "월 매출이 일정 기준(100만 원)을 초과할 때 부과되는 월 이용료(VAT 포함 55,000원)를 예상 판매 수량으로 나누어 개당 고정비에 반영합니다. 초기 테스트 단계라면 체크박스를 해제해 비교할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "목표 마진율 판매가는 어떻게 역산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "매출 대비 원하는 순마진율을 고정한 뒤 수수료율·반품 충당률·세금 예비비를 제외한 비율로 원가·물류비·광고비를 나누어 권장 판매가를 계산합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 상품 원가나 판매 목록은 서버에 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 모든 계산과 다중 SKU 목록은 사용자의 브라우저(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="top-bar">
@@ -21,6 +83,7 @@
       </div>
       <div class="top-badges">
         <span id="feeDateBadge" class="badge">기준일 확인 중…</span>
+        <a href="/pay" class="btn-ghost">알바 인건비 계산기</a>
         <a href="https://studyroom.im/" class="btn-ghost">홈으로</a>
       </div>
     </div>
@@ -239,8 +302,35 @@
             <li>스마트스토어: 2025.06.02 개편 반영 (Npay 주문관리수수료는 <strong>상품가+고객배송비</strong>에, 판매수수료 3%/1%는 <strong>상품가</strong>에만 부과, VAT 포함 기준)</li>
             <li>쿠팡 로켓그로스: 카테고리 판매수수료(4%~10.9%)는 실제 결제 판매가 기준이며, 6단계 물류비는 프로모션/포장 실측치에 따라 달라질 수 있어 직접 수정 가능하게 설계했습니다.</li>
             <li>보관비(무료 기간 초과 재고)와 월 20건 초과 반품/반출비는 포함되지 않았습니다.</li>
+            <li><strong>개인정보처리방침:</strong> 회원가입·로그인이 없으며, 입력값과 상품 비교 목록은 사용자 기기(브라우저 <code>localStorage</code>)에만 저장됩니다.</li>
           </ul>
           <p id="disclaimerText" class="hint"></p>
+        </div>
+
+        <div class="card faq-card">
+          <h2>마진 · BEP ROAS 공식 가이드 &amp; 자주 묻는 질문 (FAQ)</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>손익분기 광고수익률(BEP ROAS)은 몇 %부터 흑자인가요?</summary>
+              <p><strong>BEP ROAS = 판매가 ÷ 광고비 제외 개당 순이익 × 100</strong>입니다. 예를 들어 판매가 24,900원 상품에서 원가·포장·수수료·배송비·반품 충당금을 뺀 금액이 6,225원이면 BEP ROAS는 400%입니다. 실제 광고관리자 ROAS가 400%를 넘어야 이익이 남습니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>스마트스토어 판매수수료 3% vs 1%는 무엇이 다른가요?</summary>
+              <p>2025년 6월 개편 이후 일반 검색·네이버쇼핑 유입은 판매수수료 3%, 판매자가 직접 홍보한 외부 링크·SNS 마케팅 유입은 1%가 상품가에 적용됩니다. Npay 주문관리수수료는 등급별로 상품가+고객부담 배송비에 별도 부과됩니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>쿠팡 로켓그로스 수수료·물류비 부가세(10%)는 꼭 체크해야 하나요?</summary>
+              <p>쿠팡 정산 안내 기준 판매수수료와 입출고·배송비는 보통 공급가액(VAT 별도)으로 표시됩니다. 일반과세자도 실제 현금 유출 기준 마진을 보려면 부가세 포함 체크를 유지하는 것이 안전합니다.</p>
+            </details>
+            <details class="faq-item">
+              <summary>직원을 고용해 포장·CS를 맡긴다면 인건비도 반영해야 하나요?</summary>
+              <p>네. 매출이 커져 아르바이트나 직원을 둘 때는 시급 외에 주휴수당·4대보험 사업주 부담분을 함께 고려해야 합니다. <a href="/pay" class="footer-link">2026·2027 최저임금·주휴수당·4대보험 계산기</a>에서 월 총인건비를 바로 확인해 보세요.</p>
+            </details>
+            <details class="faq-item">
+              <summary>입력한 상품 원가·목록이 외부로 전송되나요?</summary>
+              <p>아니요. 본 도구는 정적 웹페이지로 동작하며 모든 계산과 목록 저장은 내 브라우저 안에서만 처리됩니다.</p>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -249,7 +339,11 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>studyroom.im/seller · 회원가입·설치 없는 무료 셀러 계산기</span>
-      <span class="muted">데이터는 내 기기에만 저장됩니다 · <a href="https://ctee.kr/item/store/132170" target="_blank" rel="noopener noreferrer" class="footer-link">엑셀 템플릿(크티)</a></span>
+      <span class="muted">
+        <a href="/pay" class="footer-link">알바 인건비 계산기</a> ·
+        <a href="https://ctee.kr/item/store/132170" target="_blank" rel="noopener noreferrer" class="footer-link">엑셀 템플릿(크티)</a> ·
+        데이터는 내 기기에만 저장됩니다
+      </span>
     </div>
   </footer>
 
